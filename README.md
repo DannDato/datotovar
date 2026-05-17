@@ -1,16 +1,56 @@
-# React + Vite
+# datotovar.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página oficial de Dato Tovar
 
-Currently, two official plugins are available:
+Este proyecto es el sitio web personal y profesional de Dato Tovar, artista y productor musical de Guadalajara, Jalisco. Aquí se concentra toda la información relevante sobre su carrera, proyectos, colaboraciones, plataformas y actividades.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ¿Qué encontrarás en este sitio?
 
-## React Compiler
+- **Biografía:** Historia, trayectoria y aportaciones de Dato Tovar a la cultura hip hop y la música urbana.
+- **Proyectos recientes:** Muestra de los últimos lanzamientos, colaboraciones y trabajos destacados.
+- **Enlaces a plataformas:** Acceso directo a redes sociales, canales de streaming y plataformas musicales donde puedes seguir y escuchar a Dato Tovar.
+- **Galería y multimedia:** Espacio para fotos, videos y contenido visual relevante.
+- **Contacto:** Formas de comunicación para contrataciones, colaboraciones o información adicional.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+- **React** + **Vite** para el frontend
+- **TailwindCSS** para estilos rápidos y responsivos
+- **React Router** para navegación interna
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Instalación y uso
+
+1. Clona el repositorio:
+   ```bash
+   git clone https://github.com/tuusuario/datotovar.com.git
+   cd datotovar.com
+   ```
+2. Instala dependencias:
+   ```bash
+   npm install
+   ```
+3. Inicia el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+4. Abre en tu navegador: [http://localhost:5173](http://localhost:5173)
+
+## Estructura principal
+
+- `/src/pages` — Vistas principales (Home, Biography, etc.)
+- `/src/components` — Componentes reutilizables (NavBar, Footer, etc.)
+- `/src/layout` — Layouts para organización general
+- `/public` — Recursos estáticos
+
+## Autor
+
+**Dato Tovar**
+
+- [Instagram](https://instagram.com/@datotovar)
+- [YouTube](https://youtube.com/@datotovar)
+- [Twitch](https://twitch.tv/danndato)
+- [Kick](https://kick.com/danndato)
+
+---
+
+Este sitio está en constante evolución. Próximamente se agregarán más secciones y funcionalidades.
