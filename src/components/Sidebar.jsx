@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 
 const navItems = [
   {
-    id: "main",
+    id: "home",
+    anchorId: "main",
     label: "Home",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -16,7 +17,37 @@ const navItems = [
     anchor: true,
   },
   {
+    id: "projects",
+    anchorId: "proys",
+    label: "PROJECTS",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <rect x="2" y="3" width="16" height="14" stroke="currentColor" strokeWidth="1.2"/>
+        <path d="M6 3V17M14 3V17M2 7H18M2 13H18" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+      </svg>
+    ),
+    href: "#proys",
+    anchor: true,
+  },
+  
+  {
+    id: "socials",
+    anchorId: "socials",
+    label: "SOCIALS",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="15.5" cy="4.5" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
+        <circle cx="4.5" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
+        <circle cx="15.5" cy="15.5" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
+        <path d="M7 11.2l6 2.8M13 6.2L7 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
+      </svg>
+    ),
+    href: "#socials",
+    anchor: true,
+  },
+  {
     id: "bio",
+    anchorId: "bio",
     label: "BIO",
     icon: (
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -27,36 +58,9 @@ const navItems = [
     href: "#bio",
     anchor: true,
   },
-  {
-    id: "socials",
-    label: "SOCIALS",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <circle cx="15.5" cy="4.5" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
-        <circle cx="4.5" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
-        <circle cx="15.5" cy="15.5" r="2.5" stroke="currentColor" strokeWidth="1.2"/>
-        <path d="M7 11.2l6 2.8M13 6.2L7 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-      </svg>
-    ),
-    href: "/socials",
-    anchor: false,
-  },
-  {
-    id: "shop",
-    label: "SHOP",
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path d="M2 2h2l2.5 9.5h9L18 5H6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="8.5" cy="17" r="1.5" stroke="currentColor" strokeWidth="1.2"/>
-        <circle cx="15.5" cy="17" r="1.5" stroke="currentColor" strokeWidth="1.2"/>
-      </svg>
-    ),
-    href: "/shop",
-    anchor: false,
-  },
 ];
 
-export default function SideBar({ avatarSrc }) {
+export default function SideBar() {
   const [hovered, setHovered] = useState(null);
   const [activeAnchor, setActiveAnchor] = useState("main");
 
@@ -64,7 +68,7 @@ export default function SideBar({ avatarSrc }) {
   useEffect(() => {
     const anchors = navItems
       .filter((i) => i.anchor)
-      .map((i) => i.id);
+      .map((i) => i.anchorId);
 
     const observers = [];
 
@@ -76,7 +80,10 @@ export default function SideBar({ avatarSrc }) {
         ([entry]) => {
           if (entry.isIntersecting) setActiveAnchor(id);
         },
-        { threshold: 0.5 } // se activa cuando el 50% de la sección es visible
+        {
+          threshold: 0.01,
+          rootMargin: "-40% 0px -40% 0px",
+        }
       );
 
       observer.observe(el);
@@ -88,7 +95,7 @@ export default function SideBar({ avatarSrc }) {
 
   const itemStyles = (item) => {
     const isActive = item.anchor
-      ? activeAnchor === item.id
+      ? activeAnchor === item.anchorId
       : window.location.pathname === item.href;
     const isHov = hovered === item.id;
 
@@ -105,6 +112,7 @@ export default function SideBar({ avatarSrc }) {
 
   return (
     <aside
+      className="hidden md:flex md:flex-col md:items-center"
       style={{
         position: "fixed",
         top: 0,
@@ -115,9 +123,6 @@ export default function SideBar({ avatarSrc }) {
         backdropFilter: "blur(16px)",
         WebkitBackdropFilter: "blur(16px)",
         borderRight: "1px solid rgba(80,80,80,0.35)",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
         zIndex: 10,
       }}
     >
@@ -129,7 +134,7 @@ export default function SideBar({ avatarSrc }) {
         justifyContent: "center",
         width: "100%",
       }}>
-        {navItems.map((item) => {
+        {navItems.map((item, index) => {
           const { color, isActive, isHov } = itemStyles(item);
           const Tag = item.anchor ? "a" : "a"; // ambos son <a>, anchor usa href="#id", ruta usa href="/ruta"
 
@@ -137,6 +142,22 @@ export default function SideBar({ avatarSrc }) {
             <Tag
               key={item.id}
               href={item.href}
+              data-aos="fade-right"
+              data-aos-delay={`${index * 200}`}
+              data-aos-duration="1000"
+              onClick={(event) => {
+                if (!item.anchor) return;
+                event.preventDefault();
+
+                const target = document.getElementById(item.anchorId);
+                if (!target) return;
+
+                target.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                  inline: "nearest",
+                });
+              }}
               onMouseEnter={() => setHovered(item.id)}
               onMouseLeave={() => setHovered(null)}
               style={{
@@ -150,7 +171,6 @@ export default function SideBar({ avatarSrc }) {
                 textDecoration: "none",
                 position: "relative",
                 color,
-                transition: "color 0.2s ease",
                 cursor: "pointer",
               }}
             >
@@ -201,39 +221,6 @@ export default function SideBar({ avatarSrc }) {
         })}
       </nav>
 
-      {/* Avatar */}
-      <div style={{ padding: "16px 0 20px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {avatarSrc ? (
-          <img
-            src={avatarSrc}
-            alt="Profile"
-            style={{
-              width: "36px",
-              height: "36px",
-              borderRadius: "50%",
-              objectFit: "cover",
-              border: "1px solid rgba(220,196,140,0.4)",
-              boxShadow: "0 0 10px rgba(220,196,140,0.12)",
-            }}
-          />
-        ) : (
-          <div style={{
-            width: "36px",
-            height: "36px",
-            borderRadius: "50%",
-            border: "1px solid rgba(220,196,140,0.3)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "rgba(220,196,140,0.5)",
-            fontSize: "14px",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: "600",
-          }}>
-            D
-          </div>
-        )}
-      </div>
     </aside>
   );
 }

@@ -18,23 +18,23 @@ export default function Button({
   const variants = {
     // Sólido dorado — acción principal
     primary:
-      "bg-[var(--primary)] text-[var(--black)] rounded-[4px] border border-[var(--primary)] hover:brightness-110 active:brightness-95 shadow-[0_0_12px_0_rgba(220,196,140,0.15)]",
+      "bg-[var(--primary)] text-[var(--black)]  border border-[var(--primary)] hover:brightness-110 active:brightness-95 shadow-[0_0_50px_0_rgba(220,196,140,0.25)]",
 
     // Contorno dorado — acción secundaria
     secondary:
-      "bg-transparent text-[var(--primary)] rounded-[4px] border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--black)] active:brightness-95",
+      "bg-transparent text-[var(--primary)]  border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--black)] active:brightness-95",
 
     // Superficie glassmórfica — acción terciaria / neutral
     ghost:
-      "bg-[rgba(76,89,88,0.4)] text-[var(--primary)] rounded-[4px] border border-[rgba(76,89,88,0.8)] backdrop-blur-md hover:bg-[rgba(76,89,88,0.65)] active:brightness-95",
+      "bg-[rgba(76,89,88,0.4)] text-[var(--primary)]  border border-[rgba(76,89,88,0.8)] backdrop-blur-md hover:bg-[rgba(76,89,88,0.65)] active:brightness-95",
 
     // Teal — estado activo, confirmación, hotspot
     accent:
-      "bg-[var(--mainNegative)] text-[var(--black)] rounded-[4px] border border-[var(--mainNegative)] hover:brightness-110 active:brightness-95 shadow-[0_0_12px_0_rgba(98,217,209,0.2)]",
+      "bg-[var(--mainNegative)] text-[var(--black)]  border border-[var(--mainNegative)] hover:brightness-110 active:brightness-95 shadow-[0_0_12px_0_rgba(98,217,209,0.2)]",
 
     // Contorno teal
     outline:
-      "bg-transparent text-[var(--primary)] rounded-[4px] border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--black)] active:brightness-95",
+      "bg-transparent text-[var(--primary)]  border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--black)] active:brightness-95",
 
     // Pill — para chips / status (usa fullWidth=false siempre)
     pill:
@@ -42,7 +42,7 @@ export default function Button({
 
     // Destructivo
     danger:
-      "bg-transparent text-[#ffb4ab] rounded-[4px] border border-[#ffb4ab] hover:bg-[#93000a] hover:text-[#ffdad6] hover:border-[#93000a] active:brightness-95",
+      "bg-transparent text-[#ffb4ab]  border border-[#ffb4ab] hover:bg-[#93000a] hover:text-[#ffdad6] hover:border-[#93000a] active:brightness-95",
   };
 
   const sizes = {

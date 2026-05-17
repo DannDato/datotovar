@@ -1,29 +1,33 @@
+import Button from "../elements/Button";
 
 function Main(){
+
     return(
-        <div className="flex flex-col justify-center items-start gap-6 h-dvh" id="main">
+        <section className="flex min-h-[76vh] md:min-h-[84vh] flex-col justify-center items-start gap-6 scroll-mt-24" id="main">
 
             {/* Contenido — z-10 para estar encima del mesh */}
-            <h1 className="relative z-10 text-7xl font-extralight text-[var(--primary)]">
-                DATO_TOVAR
-            </h1>
+            <div className="relative z-10 flex flex-col md:flex-row items-start gap-6" data-aos="fade-up" data-aos-delay="40" data-aos-duration="800">
+                <h1 className="relative z-10 text-7xl font-extralight text-[var(--primary)]">
+                    DATO
+                </h1>
+                <h1 className="relative z-10 text-7xl font-extralight text-[var(--primary)]">
+                    <span className="text-[var(--secondary)]">TOVAR</span>
+                </h1>
+            </div>
 
-            <span className="relative z-10 separator w-16 h-px bg-[var(--primary)]" />
+            <span className="relative z-10 separator w-16 h-px bg-[var(--primary)]" data-aos="fade-right" data-aos-delay="120" data-aos-duration="700" />
 
-            <p className="relative z-10 text-lg text-[var(--white)] max-w-md uppercase tracking-wide">
+            <p className="relative z-10 text-lg text-[var(--white)] max-w-md uppercase tracking-wide font-thin" data-aos="fade-left" data-aos-delay="180" data-aos-duration="900">
                 Creativo, productor musical y streamer apasionado por la tecnología y el arte digital.
             </p>
 
-            <a
-                href="#main"
-                className="group relative z-10 flex items-center gap-2 text-[var(--primary)] text-sm font-bold tracking-widest uppercase no-underline transition-colors duration-200 hover:text-white"
-            >
-                <span>Ver proyectos</span>
-                <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-[var(--primary)] group-hover:w-full transition-all duration-300 ease-out" />
-            </a>
+            <div className="relative z-10 flex flex-wrap items-center gap-3" data-aos="fade-up" data-aos-delay="220" data-aos-duration="800">
+                <Button variant="primary" size="lg" href="/projects">
+                    Ver proyectos
+                </Button>
+            </div>
 
-        </div>
+        </section>
     )
 }
 

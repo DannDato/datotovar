@@ -25,10 +25,10 @@ colors:
   on-secondary: '#382d37'
   secondary-container: '#524550'
   on-secondary-container: '#c5b3c0'
-  tertiary: '#81f6ed'
-  on-tertiary: '#003734'
-  tertiary-container: '#62d9d1'
-  on-tertiary-container: '#005d59'
+  tertiary: '#b08f50'
+  on-tertiary: '#2a1e03'
+  tertiary-container: '#8b6f35'
+  on-tertiary-container: '#f9e0a6'
   error: '#ffb4ab'
   on-error: '#690005'
   error-container: '#93000a'
@@ -41,10 +41,10 @@ colors:
   secondary-fixed-dim: '#d3c1cf'
   on-secondary-fixed: '#221822'
   on-secondary-fixed-variant: '#4f434e'
-  tertiary-fixed: '#80f5ed'
-  tertiary-fixed-dim: '#62d9d1'
-  on-tertiary-fixed: '#00201e'
-  on-tertiary-fixed-variant: '#00504c'
+  tertiary-fixed: '#c8a76a'
+  tertiary-fixed-dim: '#a07d45'
+  on-tertiary-fixed: '#2a1e03'
+  on-tertiary-fixed-variant: '#5f4719'
   background: '#091515'
   on-background: '#d7e5e4'
   surface-variant: '#2b3736'
@@ -102,7 +102,7 @@ spacing:
 
 The design system embodies a "Refined Warm Industrial" aesthetic. It moves away from the harshness of traditional cyberpunk into a sophisticated, high-contrast urban environment. The brand personality is technical, precise, and premium—evoking the feeling of a boutique engineering firm or a high-end architectural studio working in a late-night metropolis.
 
-The visual style is a fusion of **Minimalism** and **Glassmorphism**, utilizing heavy dark backgrounds to make the warm gold and vibrant teal accents feel like focused light sources. Expect generous whitespace, precise technical detailing, and a layout that feels engineered rather than merely decorated. The emotional response should be one of focused calm and expensive utility.
+The visual style is a fusion of **Minimalism** and **Glassmorphism**, utilizing heavy dark backgrounds to make the warm gold and amber accents feel like focused light sources. Expect generous whitespace, precise technical detailing, and a layout that feels engineered rather than merely decorated. The emotional response should be one of focused calm and expensive utility.
 
 ## Colors
 
@@ -110,7 +110,7 @@ The palette is anchored by a deep industrial **Background (#171717)**, providing
 
 - **Primary (#DCC48C):** A warm, metallic gold used for core branding, primary calls to action, and critical highlights. It provides the "warm industrial" heart of the system.
 - **Secondary (#594C57):** A muted, dusty violet-brown used for secondary actions and subtle structural elements, bridging the gap between the dark background and the warm primary.
-- **Tertiary/Accent (#62D9D1):** A vibrant teal used sparingly for success states, data visualization, or to draw the eye to interactive "hotspots."
+- **Tertiary/Accent (#8B6F35):** A warm amber accent used sparingly for subtle highlights, emphasis states, or elegant interactive hotspots.
 - **Neutral (#4C5958):** A slate-like "Background Light" used for container surfaces, borders, and inactive states to create depth without sacrificing the dark-mode integrity.
 
 ## Typography
@@ -131,7 +131,7 @@ Visual hierarchy is established through **Tonal Layers** and **Glassmorphism**. 
 
 1.  **Base Layer:** The deep #171717 background.
 2.  **Surface Layer:** Cards and containers using #4C5958 at varying opacities (usually 40-60%) with a backdrop blur (12px to 20px) to create a frosted, industrial glass effect.
-3.  **Accent Elevation:** Interactive elements may feature a very subtle, diffused glow using the Primary (#DCC48C) or Tertiary (#62D9D1) colors to simulate light emitting from a screen or dial.
+3.  **Accent Elevation:** Interactive elements may feature a very subtle, diffused glow using the Primary (#DCC48C) or Tertiary (#8B6F35) colors to simulate light emitting from a screen or dial.
 4.  **Structural Lines:** Use 1px borders in #4C5958 or low-opacity white to define edges instead of heavy shadows.
 
 ## Shapes
@@ -143,8 +143,8 @@ The standard corner radius is **0.25rem (4px)** for inputs and buttons, providin
 ## Components
 
 - **Buttons:** Primary buttons use a solid #DCC48C fill with black text. Secondary buttons use a #4C5958 border with #DCC48C text. Interaction states should involve a subtle brightness increase rather than a color shift.
-- **Input Fields:** Dark #171717 backgrounds with a 1px #4C5958 border. On focus, the border transitions to #62D9D1 (Teal) to signal activity.
+- **Input Fields:** Dark #171717 backgrounds with a 1px #4C5958 border. On focus, the border transitions to #DCC48C (Primary) to signal activity.
 - **Cards:** Utilize the glassmorphic style—semi-transparent #4C5958 with a 1px border. No shadows; depth is strictly tonal and blur-based.
-- **Chips:** Small, pill-shaped elements. Use #594C57 for category tags and #62D9D1 for "Active" or "Online" status indicators.
+- **Chips:** Small, pill-shaped elements. Use #594C57 for category tags and #DCC48C for "Active" or "Online" status indicators.
 - **Lists:** Separated by thin 1px #4C5958 horizontal rules. Hover states should use a subtle #DCC48C left-border accent (4px width) to indicate selection.
-- **Data Visuals:** Use #62D9D1 for primary data lines/bars, contrasted against #DCC48C for goal markers or highlights.
+- **Data Visuals:** Use #8B6F35 for primary data lines/bars, contrasted against #DCC48C for goal markers or highlights.

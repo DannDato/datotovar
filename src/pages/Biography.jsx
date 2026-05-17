@@ -1,26 +1,27 @@
 import Dato from "../assets/img/about-img.webp";
 
 import CleanLayout from "../layout/CleanLayout";
-import Footer from "../components/Footer";
+import Photos from "../components/Photos";
 
 function Biography() {
     return (
         <CleanLayout>
-            {/* Color de fondo para resaltar el contenido */}
-            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-3 -z-10 pointer-events-none" />
-            {/* Contenido */}
-            <div className="flex flex-col items-start gap-6 py-10 relative z-10">
-                <h4 className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100">
+            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
+
+            <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start gap-6 py-10 md:py-14">
+                <h4 className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1800">
                     ¿Quieres saber mas sobre mi historia?
                 </h4>
-                <h1 className="relative z-10 text-5xl md:text-7xl font-extralight text-[var(--primary)]" data-aos="fade-up" data-aos-delay="200">
+
+                <h1 className="relative z-10 text-4xl md:text-7xl font-extralight text-[var(--primary)] leading-[1.05]" data-aos="fade-up" data-aos-delay="220" data-aos-duration="1800">
                     DATO_TOVAR...
                 </h1>
-                <span className="relative z-10 separator w-16 h-px bg-[var(--primary)]" />
+
+                <span className="relative z-10 separator w-16 h-px bg-[var(--primary)]" data-aos="fade-right" data-aos-delay="320" data-aos-duration="1800" />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                     <div className="right">
-                        <p className="relative z-10 text-lg text-[var(--white)] tracking-wide font-thin text-justify" data-aos="fade-up" data-aos-delay="400">
+                        <p className="relative z-10 text-base md:text-lg text-[var(--white)] tracking-wide leading-relaxed font-thin text-justify">
                             Dato Tovar, Artista con una trayectoria de mas de 10 años de experiencia en la industria musical del
                             genero urbano Hip Hop, con muchas presentaciones en vivo dentro y fuera de la republica mexicana colaborando
                             en escenario con artistas internacionalmente reconocidos como
@@ -55,18 +56,17 @@ function Biography() {
                         </p>
                     </div>
 
-                    <div className="left w-full h-auto flex justify-center items-center" data-aos="fade-up" data-aos-delay="400">
+                    <div className="left w-full h-auto flex justify-center items-center">
                         <img
                             src={Dato}
                             alt="Dato Tovar"
-                            className="w-full h-auto object-cover"
-                            data-aos="fade-up"
-                            data-aos-delay="600"
+                            className="w-full h-auto object-cover border border-[color:rgba(220,196,140,0.28)]"
                         />
                     </div>
                 </div>
+
                 <div>
-                    <p className="text-lg text-[var(--white)] tracking-wide font-thin text-justify" >
+                    <p className="text-base md:text-lg text-[var(--white)] tracking-wide leading-relaxed font-thin text-justify" >
                         <br /><br />
                         Dato Tovar ha sido <strong>tallerista</strong> y formador en <strong>programas sociales y culturales</strong>,
                         impartiendo clases de rap y DJ a niños y adolescentes en colaboración con la Secretaría de Cultura de Jalisco,
@@ -90,6 +90,10 @@ function Biography() {
                         Dato Tovar no solo es un nombre dentro del hip hop, sino una marca creativa en movimiento,
                         un artista que transforma momento, palabra y conexión en una experiencia que trasciende el escenario.
                     </p>
+                </div>
+
+                <div className="w-full pt-4 md:pt-8">
+                    <Photos />
                 </div>
             </div>
             
