@@ -11,7 +11,12 @@ const photos = Object.entries(imageModules)
     .map(([path, mod]) => ({
         path,
         src: mod.default,
-        alt: path.split("/").pop()?.split(".")[0] || "Foto",
+        alt: ({
+            "photo1.webp": "Dato Tovar cantando rap en un escenario al aire libre",
+            "photo2.webp": "Dato Tovar utilizando equipo de DJ",
+            "photo3.webp": "Dato Tovar con micrófono durante una presentación de rap",
+            "photo4.webp": "Dato Tovar interpretando rap en vivo en un festival",
+        })[path.split("/").pop()] || "Fotografía de la galería oficial de Dato Tovar",
     }));
 
 function Photos() {

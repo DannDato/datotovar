@@ -42,7 +42,7 @@ body {
   font-family: var(--sans);
   color: var(--primary);
 
-  background-image: url('./assets/img/banner.png');
+  background-image: url('./assets/img/banner-bg.webp');
   background-attachment: fixed;
   background-size: cover;
   background-position: center;
@@ -52,4 +52,14 @@ body {
 * {
   font-family: var(--sans);
   /* color: var(--primary); */
+}
+/* El contenido prerenderizado permanece visible antes de iniciar AOS o sin JavaScript. */
+html:not(.aos-ready) [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

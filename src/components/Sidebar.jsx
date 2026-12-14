@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 
 const navItems = [
   {
@@ -61,6 +62,7 @@ const navItems = [
 ];
 
 export default function SideBar() {
+  const { pathname } = useLocation();
   const [hovered, setHovered] = useState(null);
   const [activeAnchor, setActiveAnchor] = useState("main");
 
@@ -96,7 +98,7 @@ export default function SideBar() {
   const itemStyles = (item) => {
     const isActive = item.anchor
       ? activeAnchor === item.anchorId
-      : window.location.pathname === item.href;
+      : pathname === item.href;
     const isHov = hovered === item.id;
 
     return {

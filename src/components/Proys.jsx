@@ -20,9 +20,9 @@ const fixedHomeProjects = [
     {
         id: "home-musica",
         title: "Musica",
-        status: "Proximo",
-        category: "Nuevo Album",
-        image: "/img/profile.png",
+        status: "Discografía",
+        category: "Hip-hop",
+        image: "/img/profile-web.webp",
         link: "https://open.spotify.com/intl-es/artist/5TMlDvCbDsvQYkvU1uMCF9?si=YCacQL-uSsmCdtZ05L2p9g",
     },
 ];
@@ -31,9 +31,9 @@ function Proys(){
     return(
         <section className="flex w-full min-h-[84vh] flex-col justify-center items-end gap-6 py-10 text-right scroll-mt-24" id="proys">
 
-            <h1 className="relative z-10 text-5xl md:text-7xl font-extralight text-[var(--primary)]" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
+            <h2 className="relative z-10 text-5xl md:text-7xl font-extralight text-[var(--primary)]" data-aos="fade-up" data-aos-delay="200" data-aos-duration="2000">
                 Proyectos principales
-            </h1>
+            </h2>
 
             <span className="relative z-10 separator w-16 h-px bg-[var(--primary)]" data-aos="fade-right" data-aos-delay="300" data-aos-duration="2000" />
 

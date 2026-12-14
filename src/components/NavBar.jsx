@@ -1,9 +1,10 @@
 import Button from "../elements/Button";
 import Logo from "../assets/dato-logo.webp";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 function NavBar({ scrollContainerId }) {
+    const { pathname } = useLocation();
     const [hasScroll, setHasScroll] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -11,6 +12,7 @@ function NavBar({ scrollContainerId }) {
         { label: "Home", href: "/" },
         { label: "Proyectos", href: "/projects" },
         { label: "Links", href: "/links" },
+        { label: "Dossier", href: "/dossier" },
         // { label: "Biografia", href: "/biography" },
     ];
 
@@ -59,12 +61,12 @@ function NavBar({ scrollContainerId }) {
     const linkClassName = "group relative text-[var(--primary)] text-sm font-thin tracking-widest uppercase no-underline flex flex-col items-start gap-0.5 transition-colors duration-200 hover:text-white px-3";
 
     return (
-        <nav className={`fixed top-0 left-0 z-50 w-full text-[var(--primary)] transition-all duration-300 ${hasScroll || isMenuOpen ? "bg-[var(--background)]/95 backdrop-blur-sm" : ""}`}>
+        <nav aria-label="Navegación principal" className={`fixed top-0 left-0 z-50 w-full text-[var(--primary)] transition-all duration-300 ${hasScroll || isMenuOpen ? "bg-[var(--background)]/95 backdrop-blur-sm" : ""}`}>
             <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 md:px-8 lg:px-12">
                 <Link to="/" className="text-xl font-bold text-[var(--primary)]" onClick={() => setIsMenuOpen(false)}>
                     <img
                         src={Logo}
-                        alt="DatoTovar Logo"
+                        alt="Dato Tovar — inicio"
                         className="h-10 w-10 md:w-auto object-contain"
                         data-aos="fade-right" data-aos-delay="40" data-aos-duration="700"
                     />
@@ -75,7 +77,7 @@ function NavBar({ scrollContainerId }) {
                         {
                         navItems.map((item, index) => (
                             <li key={item.label} className="list-none" data-aos="fade-up" data-aos-delay={`${index * 90}`} data-aos-duration="700">
-                                <Link to={item.href} className={linkClassName}>
+                                <Link to={item.href} className={linkClassName} aria-current={pathname === item.href ? "page" : undefined}>
                                     <span className="relative z-10">{item.label}</span>
                                     <span className="block h-[1px] w-0 bg-[var(--primary)] group-hover:w-full transition-all duration-300 ease-out" />
                                     <span className="absolute -left-3 top-1/2 -translate-y-1/2 h-1 w-1 rounded-full bg-[var(--primary)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
@@ -86,11 +88,9 @@ function NavBar({ scrollContainerId }) {
                 </div>
 
                 <div className="hidden md:block" data-aos="fade-left" data-aos-delay="260" data-aos-duration="700">
-                    <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
-                        <Button variant="outline" size="md">
-                            Contacto
-                        </Button>
-                    </Link>
+                    <Button href="/contact" variant="outline" size="md" onClick={() => setIsMenuOpen(false)}>
+                        Contacto
+                    </Button>
                 </div>
 
                 <button
@@ -115,6 +115,7 @@ function NavBar({ scrollContainerId }) {
                             <li key={`${item.label}-mobile`} className="list-none">
                                 <Link
                                     to={item.href}
+                                    aria-current={pathname === item.href ? "page" : undefined}
                                     className="text-[var(--primary)] text-sm font-thin tracking-widest uppercase no-underline"
                                     onClick={() => setIsMenuOpen(false)}
                                 >
@@ -125,11 +126,9 @@ function NavBar({ scrollContainerId }) {
                     </ul>
 
                     <div className="mt-6">
-                        <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
-                            <Button variant="outline" size="md">
-                                Contacto
-                            </Button>
-                        </Link>
+                        <Button href="/contact" variant="outline" size="md" onClick={() => setIsMenuOpen(false)}>
+                            Contacto
+                        </Button>
                     </div>
                 </div>
             </div>

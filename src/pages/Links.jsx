@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { editionYear } from "../seo/site.js";
 import {
     FaAmazon,
     FaFacebookF,
@@ -17,20 +18,19 @@ import {
     FaEnvelope,
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
-import Dato from "../assets/img/about-img.webp";
 import CleanLayout from "../layout/CleanLayout";
 
 const linksPageMock = {
     profile: {
         name: "Dato Tovar",
         subtitle: "Music & Digital Content",
-        image: Dato,
+        image: "/img/profile-web.webp",
     },
     business: {
         title: "Business & Contact",
         cta: "Hagamos Negocios",
-        email: "dato.tovar@dannprod.com",
-        href: "mailto:dato.tovar@dannprod.com",
+        email: "contacto@dannprod.com",
+        href: "mailto:contacto@dannprod.com",
         icon: FaEnvelope,
     },
     social: [
@@ -63,7 +63,7 @@ const linksPageMock = {
 };
 
 function Links() {
-    const currentYear = new Date().getFullYear();
+    const currentYear = editionYear;
     const BusinessIcon = linksPageMock.business.icon;
     const [toastMessage, setToastMessage] = useState("");
     const toastTimerRef = useRef(null);
@@ -123,7 +123,10 @@ function Links() {
                                     <Link to="/" className="transition-colors hover:text-white">Home</Link>
                                 </li>
                                 <li>
-                                    <Link to="/biography" className="transition-colors hover:text-white">Acerca de mi</Link>
+                                    <Link to="/biography" className="transition-colors hover:text-white">Acerca de mí</Link>
+                                </li>
+                                <li>
+                                    <Link to="/dossier" className="transition-colors hover:text-white">Dossier</Link>
                                 </li>
                             </ul>
                         </nav>
@@ -132,7 +135,7 @@ function Links() {
                     <div className="mb-8 text-center md:mb-10">
                         <div className="relative inline-block">
                             <img
-                                src="/img/profile.png"
+                                src={linksPageMock.profile.image}
                                 alt={linksPageMock.profile.name}
                                 className="mx-auto mb-4 h-28 w-28 rounded-full border-2 border-[var(--primary)] object-cover md:h-36 md:w-36"
                             />
@@ -260,7 +263,7 @@ function Links() {
                     </section>
 
                     <div className="mt-12 border-t border-[color:rgba(220,196,140,0.2)] pt-6 text-center">
-                        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-zinc-400">@datotovar • {currentYear}</p>
+                        <p className="text-[10px] font-black uppercase tracking-[0.5em] text-zinc-400">@datotovar • <span>{currentYear}</span></p>
                     </div>
             </div>
 

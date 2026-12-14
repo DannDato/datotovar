@@ -10,7 +10,7 @@ const featuredProjects = [
         category: "Plataforma",
         image: "/img/youtube.jpg",
         description:
-            "EN mi canal de youtube actualmente estoy subiendo videos sobre tecnología. En este espacio comparto mis conocimientos, experiencias y proyectos relacionados con el mundo tech, desde reviews de hardware hasta tutoriales de producción musical y arte digital. Es un lugar para conectar con la comunidad, aprender juntos y explorar las infinitas posibilidades que ofrece la tecnología.",
+            "Como creador de contenido, en YouTube comparto mi experiencia con la tecnología, reviews de hardware, tutoriales de producción musical y arte digital. Es un espacio para experimentar, enseñar y conectar con una comunidad creativa. Conocimiento que no se comparte, se pierde.",
         link: "https://www.youtube.com/@datotovar",
     },
     {
@@ -20,18 +20,18 @@ const featuredProjects = [
         category: "Streaming",
         image: "/img/twitch.webp",
         description:
-            "Si quieres verme en vivo estoy los Lunes, Miercoles y Viernes a las 7pm (hora CDMX) en Twitch, donde hago streams de variedad en general, desde sesiones de producción musical, Videojuegos, sessiones en vivo, hasta charlas sobre tecnología y cultura pop. Es un espacio para compartir un poco mas sobre mí, interactuar con la comunidad y explorar diferentes formas de ser yo.",
+            "Como DannDato llevo mi creatividad al directo con streams de variedad: videojuegos, sesiones de producción musical, tecnología, cultura pop y conversaciones con la comunidad. Consulta mi canal de Twitch para conocer las próximas transmisiones.",
         link: "https://www.twitch.tv/danndato",
     },
     {
         id: "Music",
         title: "Música",
-        status: "Proximo",
-        category: "Nuevo Albúm",
-        image: "/img/profile.png",
+        status: "Discografía",
+        category: "Hip-hop",
+        image: "/img/profile-web.webp",
         description:
-            "Actualmente estoy trabajando en mi próximo álbum de estudio, el cual se lanzará a finales de este año. Este proyecto es una evolución natural de mi carrera musical, donde fusiono mis raíces en el hip hop con nuevas influencias y sonidos que he explorado a lo largo de los años. El álbum promete ser una experiencia sonora única, llena de emociones y producciones innovadoras que reflejan mi crecimiento como artista.",
-        // link: "https://www.instagram.com/datotovar",
+            "Mi música nace de la experiencia, la crítica social y la reflexión. Combino boom bap, lo-fi y sonidos contemporáneos. Escucha mi discografía en Spotify y descubre mi trabajo como rapero y productor independiente. Actualmente mi prioridad es crear y disfrutar la música.",
+        link: "https://open.spotify.com/intl-es/artist/5TMlDvCbDsvQYkvU1uMCF9",
     },
     {
         id: "Datech",
@@ -86,9 +86,9 @@ function Projects() {
             <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
 
             <div className="flex flex-col items-start gap-6 py-10 relative z-10">
-                <h4 className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1800">
+                <p className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1800">
                     A veces ni yo se cuantos proyectos tengo, pero aquí te dejo algunos...
-                </h4>
+                </p>
 
                 <h1 className="relative z-10 text-5xl md:text-7xl font-extralight text-[var(--primary)]" data-aos="fade-up" data-aos-delay="220" data-aos-duration="1800">
                     Mis proyectos...
@@ -111,7 +111,8 @@ function Projects() {
                             >
                                 <img
                                     src={project.image}
-                                    alt={project.title}
+                                    alt={`${project.title} — proyecto de Dato Tovar`}
+                                    loading="lazy" decoding="async"
                                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
                                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.72),rgba(0,0,0,0.28))]" />
@@ -138,6 +139,18 @@ function Projects() {
                             </button>
                         ))}
                     </div>
+                </section>
+
+                {/* Las descripciones y enlaces son accesibles también sin abrir los modales. */}
+                <section className="w-full border-t border-[var(--primary)]/30 pt-5" aria-labelledby="project-directory-title">
+                    <h2 id="project-directory-title" className="text-xl font-light text-[var(--primary)] mb-3">Conoce mis proyectos y plataformas</h2>
+                    {featuredProjects.map(project => (
+                        <details key={project.id} className="border-b border-[var(--primary)]/20 py-3">
+                            <summary className="cursor-pointer text-sm font-medium text-[var(--white)]">{project.title} · {project.category}</summary>
+                            <p className="mt-3 text-sm text-[var(--white)]/80 leading-relaxed">{project.description}</p>
+                            <a className="inline-block mt-2 text-sm underline text-[var(--primary)]" href={project.link} target="_blank" rel="noreferrer">Visitar {project.title} ↗</a>
+                        </details>
+                    ))}
                 </section>
             </div>
 

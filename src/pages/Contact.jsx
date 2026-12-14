@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { FaEnvelope, FaInstagram } from "react-icons/fa";
+import { FaEnvelope, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import CleanLayout from "../layout/CleanLayout";
 
 const contactInfo = {
-    email: "dato.tovar@dannprod.com",
+    email: "contacto@dannprod.com",
     instagram: "https://www.instagram.com/datotovar",
 };
 
@@ -62,14 +62,19 @@ function Contact() {
                         Contacto
                     </h1>
                     <p className="mt-3 text-sm md:text-base text-[var(--white)]/80 font-thin tracking-wide">
-                        Estoy disponible por correo e Instagram.
+                        Contrataciones nacionales e internacionales: rap en vivo, charlas y talleres.
                     </p>
                     <p className="mt-2 text-xs md:text-sm text-[var(--white)]/60 tracking-wide">
-                        Por ahora no hay formulario web. El backend de contacto se integrara en una siguiente etapa.
+                        Cuéntame el tipo de evento, fecha, ciudad y público. Podemos coordinar el formato por correo o WhatsApp.
                     </p>
                 </header>
 
                 <div className="space-y-4">
+                    <a href="https://wa.me/523312493170" target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-[color:rgba(220,196,140,0.35)] bg-[var(--background)] p-5 text-white hover:scale-[1.01] transition-transform">
+                        <span className="flex items-center gap-3 text-sm md:text-base font-bold"><FaWhatsapp className="h-5 w-5 text-[var(--primary)]" /> +52 33 1249 3170</span>
+                        <span className="text-[10px] md:text-xs uppercase text-[var(--primary)]">WhatsApp</span>
+                    </a>
+                    <a href={`mailto:${contactInfo.email}`} className="block border border-[var(--primary)]/35 p-4 text-sm text-[var(--primary)] hover:text-white">Enviar correo →</a>
                     <button
                         type="button"
                         onClick={copyEmailToClipboard}
