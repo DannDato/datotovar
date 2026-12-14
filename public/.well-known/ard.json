@@ -1,0 +1,26 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:dato.dannprod.com:skills:dato-tovar-info",
+      "displayName": "Dato Tovar — información artística y contrataciones",
+      "type": "application/agent-skills+md",
+      "url": "https://dato.dannprod.com/skills/dato-tovar-info/SKILL.md",
+      "description": "Consulta de fuentes públicas oficiales de Dato Tovar (DannDato): trayectoria, música, eventos, charlas, talleres y rider técnico. Recurso de solo lectura; no realiza reservas.",
+      "representativeQueries": [
+        "¿Quién es Dato Tovar, rapero y productor de Guadalajara?",
+        "¿Cómo contratar a Dato Tovar para un concierto o festival?",
+        "¿Qué talleres de hip-hop y charlas ofrece Dato Tovar?",
+        "¿Dónde descargar el dossier y el rider técnico de Dato Tovar?",
+        "How can I book Dato Tovar for a hip-hop event in Mexico?"
+      ],
+      "tags": [
+        "hip-hop",
+        "rap",
+        "Guadalajara",
+        "Dato Tovar",
+        "DannDato",
+        "contrataciones"
+      ]
+    }
+  ]
+}

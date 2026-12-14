@@ -8,6 +8,27 @@ const sitemap = read('public/sitemap.xml');
 const robots = read('public/robots.txt');
 const llms = read('public/llms.txt');
 const index = read('index.html');
+const ardPath = '/.well-known/ard.json';
+const skillPath = '/skills/dato-tovar-info/SKILL.md';
+const manifest = JSON.parse(read(`public${ardPath}`));
+assert(Array.isArray(manifest.entries) && manifest.entries.length > 0);
+assert(robots.includes(`Agentmap: ${origin}${ardPath}`));
+assert(index.includes(`rel="ard" href="${ardPath}"`));
+for (const entry of manifest.entries) {
+  assert.match(entry.identifier, /^urn:air:dato\.dannprod\.com:[a-z0-9-]+:[a-z0-9-]+$/);
+  assert(typeof entry.displayName === 'string' && entry.displayName.length > 0);
+  assert.equal(entry.type, 'application/agent-skills+md');
+  assert.equal(Number(Object.hasOwn(entry, 'url')) + Number(Object.hasOwn(entry, 'data')), 1);
+  assert.equal(entry.url, origin + skillPath);
+  assert(Array.isArray(entry.representativeQueries) && entry.representativeQueries.length >= 2 && entry.representativeQueries.length <= 5);
+  assert(entry.representativeQueries.every(query => typeof query === 'string' && query.trim()));
+}
+const skill = read(`public${skillPath}`);
+assert.match(skill, /^---\nname: dato-tovar-info\ndescription: [^\n]+\n---\n/);
+for (const route of ['/dossier', '/biography', '/projects', '/links', '/contact', '/llms.txt', ...docs.map(doc => `/docs/${doc.file}`)]) {
+  assert(skill.includes(`${origin}${route}`));
+}
+console.log('ARD: JSON válido, entradas, consultas, URLs, recurso y descubrimiento comprobados.');
 const titles = new Set();
 const descriptions = new Set();
 assert.equal(editionYear, 2027);
@@ -31,6 +52,7 @@ for (const route of routes) {
   }
   const html = replaceHead(index, route);
   assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+  assert(html.includes(`rel="ard" href="${ardPath}"`));
   assert.equal((html.match(/<title>/g) || []).length, 1);
   assert(html.includes(`href="${seo.canonical}"`));
 }
@@ -67,6 +89,7 @@ if (process.argv.includes('--dist')) {
     const file = route === '/' ? 'dist/index.html' : route === '/404' ? 'dist/404.html' : `dist${route}/index.html`;
     const html = read(file);
     assert(html.includes(`data-prerendered-path="${route}"`));
+    assert(html.includes(`rel="ard" href="${ardPath}"`));
     assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
     assert(!retired.test(html), `Contenido retirado en ${file}`);
     assert(html.includes('Dato Tovar') || html.includes('DATO'));
@@ -76,5 +99,9 @@ if (process.argv.includes('--dist')) {
     if (route === '/dossier') for (const term of ['10,000+', 'Años de labor cultural', 'PressKit_DatoTovar_2027.pdf', 'Dato_Tovar_Rider_Tecnico.pdf', 'contacto@dannprod.com']) assert(html.includes(term), term);
   }
   assert.equal(read('dist/sitemap.xml'), renderSitemap());
+  assert.deepEqual(JSON.parse(read(`dist${ardPath}`)), manifest);
+  assert.equal(read(`dist${skillPath}`), skill);
+  assert(read('dist/robots.txt').includes(`Agentmap: ${origin}${ardPath}`));
+
   console.log('SEO: HTML estático de seis rutas y 404 verificado.');
 }

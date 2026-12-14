@@ -28,3 +28,5 @@ User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://dato.dannprod.com/sitemap.xml
+
+Agentmap: https://dato.dannprod.com/.well-known/ard.json

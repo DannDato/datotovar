@@ -1,5 +1,5 @@
 import { build } from 'vite';
-import { readFile, writeFile, mkdir, rm, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, access, copyFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { routes, normalizePath } from '../src/seo/site.js';
@@ -12,6 +12,14 @@ const serverDir = resolve(root, 'dist-ssr');
 
 await build({ root, build: { outDir: dist } });
 await writeFile(resolve(dist, 'sitemap.xml'), renderSitemap());
+// Publicar explícitamente el manifiesto oculto y su recurso, incluso si el
+// tratamiento de carpetas .well-known cambia en la copia de public de Vite.
+for (const file of ['.well-known/ard.json', 'skills/dato-tovar-info/SKILL.md']) {
+  const output = resolve(dist, file);
+  await mkdir(dirname(output), { recursive: true });
+  await copyFile(resolve(root, 'public', file), output);
+}
+
 const template = await readFile(resolve(dist, 'index.html'), 'utf8');
 try {
   // Usamos la misma aplicación React, sin navegador ni dependencias extra.
