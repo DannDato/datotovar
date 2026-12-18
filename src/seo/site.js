@@ -54,7 +54,7 @@ export function getSeo(pathname) {
   };
   if (path === '/' || path === '/biography' || path === '/dossier') webpage.mainEntity = { '@id': personId };
   if (path === '/contact' || path === '/dossier') {
-    person.contactPoint = { '@type': 'ContactPoint', contactType: 'Contrataciones', email: 'contacto@dannprod.com', telephone: '+52 33 1249 3170', availableLanguage: 'es' };
+    person.contactPoint = { '@type': 'ContactPoint', contactType: 'Contrataciones', email: 'contacto@dannprod.com', telephone: '', availableLanguage: 'es' };
   }
   const graph = [person, website, webpage];
   if (path !== '/') {

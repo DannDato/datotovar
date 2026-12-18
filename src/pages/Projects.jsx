@@ -83,9 +83,9 @@ function Projects() {
 
     return (
         <CleanLayout>
-            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
+            {/* <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" /> */}
 
-            <div className="flex flex-col items-start gap-6 py-10 relative z-10">
+            <div className="flex flex-col items-start gap-6 py-10 relative z-10  max-w-7xl mx-auto">
                 <p className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1800">
                     A veces ni yo se cuantos proyectos tengo, pero aquí te dejo algunos...
                 </p>
@@ -139,18 +139,6 @@ function Projects() {
                             </button>
                         ))}
                     </div>
-                </section>
-
-                {/* Las descripciones y enlaces son accesibles también sin abrir los modales. */}
-                <section className="w-full border-t border-[var(--primary)]/30 pt-5" aria-labelledby="project-directory-title">
-                    <h2 id="project-directory-title" className="text-xl font-light text-[var(--primary)] mb-3">Conoce mis proyectos y plataformas</h2>
-                    {featuredProjects.map(project => (
-                        <details key={project.id} className="border-b border-[var(--primary)]/20 py-3">
-                            <summary className="cursor-pointer text-sm font-medium text-[var(--white)]">{project.title} · {project.category}</summary>
-                            <p className="mt-3 text-sm text-[var(--white)]/80 leading-relaxed">{project.description}</p>
-                            <a className="inline-block mt-2 text-sm underline text-[var(--primary)]" href={project.link} target="_blank" rel="noreferrer">Visitar {project.title} ↗</a>
-                        </details>
-                    ))}
                 </section>
             </div>
 

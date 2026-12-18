@@ -27,8 +27,8 @@ const linksPageMock = {
         image: "/img/profile-web.webp",
     },
     business: {
-        title: "Business & Contact",
-        cta: "Hagamos Negocios",
+        title: "",
+        cta: "",
         email: "contacto@dannprod.com",
         href: "mailto:contacto@dannprod.com",
         icon: FaEnvelope,
@@ -44,7 +44,7 @@ const linksPageMock = {
         { label: "YouTube", href: "https://www.youtube.com/@datotovar", icon: FaYoutube },
         { label: "Spotify", href: "https://open.spotify.com/intl-es/artist/5TMlDvCbDsvQYkvU1uMCF9?si=fk7nyVjfSvOCs4ykvAd3gQ", icon: FaSpotify },
         { label: "Twitch", href: "https://www.twitch.tv/danndato", icon: FaTwitch },
-        { label: "Pagina web", href: "/", internal: true, icon: FaGlobe },
+        // { label: "Pagina web", href: "/", internal: true, icon: FaGlobe },
     ],
     support: [
         {
@@ -112,27 +112,10 @@ function Links() {
 
     return (
         <CleanLayout>
-            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
+            {/* <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" /> */}
 
-            <div className="relative z-10 mx-auto w-full max-w-5xl py-8 md:py-12">
-                
-                    <div className="mb-8 md:mb-10">
-                        <nav>
-                            <ul className="flex flex-wrap gap-4 justify-center text-xs md:text-sm font-bold uppercase tracking-[0.16em] text-[var(--primary)]">
-                                <li>
-                                    <Link to="/" className="transition-colors hover:text-white">Home</Link>
-                                </li>
-                                <li>
-                                    <Link to="/biography" className="transition-colors hover:text-white">Acerca de mí</Link>
-                                </li>
-                                <li>
-                                    <Link to="/dossier" className="transition-colors hover:text-white">Dossier</Link>
-                                </li>
-                            </ul>
-                        </nav>
-                    </div>
-
-                    <div className="mb-8 text-center md:mb-10">
+            <div className="relative z-10 mx-auto w-full max-w-5xl py-0">
+                    <div className="mb-8 text-center md:mb-10 mt-[-20px]">
                         <div className="relative inline-block">
                             <img
                                 src={linksPageMock.profile.image}
@@ -148,72 +131,61 @@ function Links() {
                         </p>
                     </div>
 
-                    <section className="space-y-3 mt-8">
+                    <div className="space-y-3 mt-8">
                         <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--primary)] ml-1">
                             {linksPageMock.business.title}
                         </h3>
 
-                        <button
-                            type="button"
-                            onClick={copyEmailToClipboard}
-                            className="group relative w-full flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-[color:rgba(220,196,140,0.35)] bg-[var(--background)] p-4 md:p-5 text-white text-left transition-all hover:-translate-y-0.5 hover:translate-x-0.5"
-                            aria-label="Copiar correo"
-                        >
-                            <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
-                            <div className="relative z-10 min-w-0 flex items-center gap-3 md:gap-4">
-                                <div className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-black uppercase text-[var(--background)]">
-                                    <BusinessIcon className="h-4 w-4" />
-                                </div>
-                                <div className="min-w-0 flex flex-col">
-                                    <span className="text-sm md:text-lg font-black uppercase leading-none">{linksPageMock.business.cta}</span>
-                                    <span className="mt-1 break-all text-[10px] md:text-xs text-zinc-400 font-bold tracking-tight lowercase">
-                                        {linksPageMock.business.email}
-                                    </span>
-                                </div>
-                            </div>
-                            <span className="relative z-10 shrink-0 text-xs md:text-sm text-zinc-400 transition-colors group-hover:text-[var(--primary)]">
-                                <FaPaperPlane className="h-4 w-4" />
-                            </span>
-                        </button>
-
-                        {toastMessage && (
-                            <p
-                                className="px-1 text-xs md:text-sm font-bold tracking-wide text-[var(--mainNegative)]"
-                                role="status"
-                                aria-live="polite"
+                        <div className="flex flex-col gap-3 w-full md:flex-row md:gap-4">
+                            <button
+                                type="button"
+                                onClick={copyEmailToClipboard}
+                                className="group relative w-full md:flex-1 flex items-center justify-center md:justify-start gap-3 overflow-hidden rounded-2xl p-4 md:p-5 text-white text-left transition-all hover:-translate-y-0.5 hover:translate-x-0.5"
+                                aria-label="Copiar correo"
                             >
-                                {toastMessage}
-                            </p>
-                        )}
-                    </section>
-
-                    <section className="space-y-6 mt-10">
-                        <div className="space-y-3">
-                            <div className="flex flex-wrap gap-3 md:gap-4 justify-center">
-                                {linksPageMock.social.map((item) => (
+                                <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent group-hover:animate-[shimmer_1.5s_infinite]" />
+                                <div className="relative z-10 min-w-0 flex items-center justify-start gap-3 md:gap-4">
+                                    <div className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-xs font-black uppercase text-[var(--background)] hidden md:flex">
+                                        <BusinessIcon className="h-4 w-4" />
+                                    </div>
+                                    <div className="min-w-0 flex flex-col">
+                                        <span className="text-sm md:text-lg font-black uppercase leading-none">{linksPageMock.business.cta}</span>
+                                        <span className="mt-1 break-all text-[14px] md:text-xs text-zinc-400 font-bold tracking-tight lowercase">
+                                            {linksPageMock.business.email}
+                                        </span>
+                                    </div>
+                                </div>
+                            </button>
+                            <div className="w-full md:flex-1 flex gap-4 justify-center md:justify-end items-center rounded-2xl p-4 md:p-5">
+                                {linksPageMock.social.map((social) => (
                                     <a
-                                        key={item.label}
-                                        href={item.href}
+                                        key={social.label}
+                                        href={social.href}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="rounded-xl border border-[color:rgba(220,196,140,0.35)] bg-[color:rgba(255,255,255,0.04)] px-4 py-2 text-xs md:text-sm font-bold uppercase tracking-wide text-[var(--primary)] transition-all hover:bg-[var(--primary)] hover:text-[var(--background)]"
+                                        className="text-[var(--primary)] hover:text-white transition-colors"
+                                        aria-label={social.label}
                                     >
-                                        <item.icon className="mr-2 inline h-4 w-4" />
-                                        {item.label}
+                                        <social.icon className="h-6 w-6" />
                                     </a>
                                 ))}
                             </div>
                         </div>
+                    </div>
+                    
+
+                    <section className="space-y-6 mt-10">
+                        
 
                         <div className="space-y-3">
-                            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--primary)] ml-1">Main Platforms</h3>
+                            <h3 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--primary)] ml-1 justify-center flex">Main Platforms</h3>
                             {linksPageMock.mainPlatforms.map((item) => {
                                 if (item.internal) {
                                     return (
                                         <Link
                                             key={item.label}
                                             to={item.href}
-                                            className="group flex items-center justify-between rounded-2xl border border-[color:rgba(220,196,140,0.3)] bg-[var(--background)] p-4 text-white transition-transform hover:scale-[1.01]"
+                                            className="flex items-end justify-center rounded-2xl border border-[color:rgba(220,196,140,0.3)] bg-[var(--background)] p-4 text-white transition-transform hover:scale-[1.01]"
                                         >
                                             <span className="flex items-center gap-3 text-base font-bold uppercase tracking-tight">
                                                 <item.icon className="h-5 w-5 text-[var(--primary)]" />
@@ -262,7 +234,7 @@ function Links() {
                         </div>
                     </section>
 
-                    <div className="mt-12 border-t border-[color:rgba(220,196,140,0.2)] pt-6 text-center">
+                    <div className="mt-12 pt-6 text-center">
                         <p className="text-[10px] font-black uppercase tracking-[0.5em] text-zinc-400">@datotovar • <span>{currentYear}</span></p>
                     </div>
             </div>

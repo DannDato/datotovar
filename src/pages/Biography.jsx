@@ -8,7 +8,7 @@ import Button from "../elements/Button";
 function Biography() {
     return (
         <CleanLayout>
-            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
+            {/* <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" /> */}
 
             <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start gap-6 py-10 md:py-14">
                 <p className="relative text-sm font-thin text-[var(--white)] tracking-widest uppercase mb-[-20px]" data-aos="fade-up" data-aos-delay="100" data-aos-duration="1800">

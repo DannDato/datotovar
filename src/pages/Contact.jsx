@@ -53,7 +53,7 @@ function Contact() {
 
     return (
         <CleanLayout>
-            <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" />
+            {/* <div className="absolute top-0 left-0 w-full h-full bg-[var(--primary)] opacity-10 -z-10 pointer-events-none" /> */}
 
             <section className="relative z-10 mx-auto w-full max-w-3xl py-8 md:py-12">
 
@@ -70,10 +70,6 @@ function Contact() {
                 </header>
 
                 <div className="space-y-4">
-                    <a href="https://wa.me/523312493170" target="_blank" rel="noreferrer" className="group flex items-center justify-between gap-3 rounded-2xl border border-[color:rgba(220,196,140,0.35)] bg-[var(--background)] p-5 text-white hover:scale-[1.01] transition-transform">
-                        <span className="flex items-center gap-3 text-sm md:text-base font-bold"><FaWhatsapp className="h-5 w-5 text-[var(--primary)]" /> +52 33 1249 3170</span>
-                        <span className="text-[10px] md:text-xs uppercase text-[var(--primary)]">WhatsApp</span>
-                    </a>
                     <a href={`mailto:${contactInfo.email}`} className="block border border-[var(--primary)]/35 p-4 text-sm text-[var(--primary)] hover:text-white">Enviar correo →</a>
                     <button
                         type="button"

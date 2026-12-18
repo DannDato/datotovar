@@ -7,6 +7,7 @@ import Bio from "../components/Bio";
 import Proys from "../components/Proys";
 import Socials from "../components/Socials";
 import Footer from "../components/Footer";
+import SpotifyWidget from "../components/SpotifyWidget";
 
 const Photos = lazy(() => import("../components/Photos"));
 
@@ -32,7 +33,9 @@ function Home(){
         <MainLayout>
 
             <section className="min-h-[60vh] flex flex-col-reverse md:flex-row m-0">
-                <div className="w-full md:w-3/6" />
+                <div className="w-full md:w-3/6 p-4 md:p-8 flex justify-center">
+                    <SpotifyWidget />
+                </div>
                 <div className="w-full md:w-3/6 relative bg-[var(--background)]/80 backdrop-blur-md text-white p-6 md:p-8 m-0 border border-[var(--primary)]/30">
                     <Mesh />
                     <div className="relative z-10 flex flex-col gap-16 md:gap-24">
